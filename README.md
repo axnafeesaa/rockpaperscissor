@@ -9,3 +9,7 @@ A fun, interactive Rock-Paper-Scissors game built with 💻 HTML, CSS, and JavaS
 - 🎨 Minimal, aesthetic UI (customizable!)
 - 🔁 Replay option after each round
 
+Clone the repo: 
+
+
+cd rockpaperscissor 
