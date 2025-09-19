@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors Game </title>
+    <style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+h1 {
+    color: #fff;
+    height: 5rem;
+    background: linear-gradient(to right, #081b31, #0a2a4f);
+    line-height: 5rem;
+    font-size: 2.5rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.choices {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 5rem;
+    gap: 3rem;
+    flex-wrap: wrap;
+}
+
+.choice {
+    height: 165px;
+    width: 165px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 1rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.choice:hover {
+    cursor: pointer;
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+img {
+    height: 150px;
+    width: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #fff;
+}
+
+.score-board {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    gap: 5rem;
+    margin-top: 3rem;
+}
+
+#user-score, #comp-score {
+    font-size: 4rem;
+    color: #ffd700;
+}
+
+.score p {
+    margin: 0.5rem 0;
+}
+
+.msg-container {
+    margin-top: 5rem;
+}
+
+#msg {
+    background-color: #081b31;
+    color: #fff;
+    font-size: 2rem;
+    display: inline-block;
+    padding: 1rem 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    transition: background-color 0.3s ease;
+}
+
+.reset-container {
+    margin-top: 2rem;
+    display: none;
+}
+
+.reset-container button {
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    background: linear-gradient(to right, #081b31, #0a2a4f);
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.reset-container button:hover {
+    background: linear-gradient(to right, #0a2a4f, #081b31);
+    transform: scale(1.05);
+}
+</style>
+</head>
+<body>
+    <h1> Rock Paper Scissors </h1>
+    <div class="choices">
+    <div class="choice" id="rock">
+    <img src="c:\Users\DELL\Downloads\rock.png" >
+    </div>  
+    <div class="choice" id="paper">
+      <img src="c:\Users\DELL\Downloads\paper.png">  
+    </div>  
+    <div class="choice" id="scissors">
+     <img src="c:\Users\DELL\Downloads\scissor.png" >   
+    </div>    
+    </div>
+    <div class="score-board">
+        <div class="score">
+            <p id="user-score"> 0</p>
+            <p> You </p>
+        </div>
+         <div class="score">
+            <p id="comp-score"> 0</p>
+            <p> Comp </p>
+        </div>
+    </div>
+    <div class="msg-container">
+        <p id="msg"> Play your move </p>
+    </div>
+    <div class="reset-container">
+    <button onclick="resetGame()">
+        🔄 Reset Game
+    </button>
+</div>
+
+    <script>
+let userScore=0;
+let compScore=0;
+
+const winningScore = 10;
+let gameOver = false;
+
+const choices = document.querySelectorAll(".choice");
+const msg= document.querySelector("#msg");
+
+const userScorePara = document.querySelector("#user-score");
+const compScorePara = document.querySelector("#comp-score");
+
+const genCompChoices = ()=>{
+    const options = ["rock","paper","scissors"];
+    const randIdx = Math.floor(Math.random()*3);
+    return options[randIdx];
+}
+
+const drawGame = ()=>{
+console.log("the game was draw");
+msg.innerText = "Draw Game, Play Again! ";
+msg.style.backgroundColor = "blue";
+}
+
+const showWinner = (userWin,  userChoice, compChoice)=>{
+if (userWin){
+userScore++;
+userScorePara.innerText= userScore;
+msg.innerText = `You Win! Your ${userChoice} beats ${compChoice}`;
+msg.style.backgroundColor = "green";
+}
+else { 
+    compScore++;
+    compScorePara.innerText= compScore;
+    msg.innerText = `You Lost. ${compChoice} beats your ${userChoice} `;
+    msg.style.backgroundColor = "red";
+}
+}
+
+const playGame = (userChoice)=>{
+     if (gameOver) return;
+const compChoice = genCompChoices();
+
+if (userChoice===compChoice){
+drawGame();
+}else {
+    let userWin = true;
+    if (userChoice==="rock"){
+        userWin= compChoice ==="paper"? false:true;
+    } else if (userChoice==="paper") {
+userWin= compChoice ==="scissors"? false:true;
+    } else {
+        userWin= compChoice ==="rock"? false:true;
+    }
+    showWinner(userWin, userChoice, compChoice);
+}
+if (userScore === winningScore || compScore === winningScore) {
+        gameOver = true;
+        msg.innerText = userScore === winningScore 
+            ? "🎉 You won the game!" 
+            : "😢 Computer won the game!";
+        msg.style.backgroundColor = "#333";
+        document.querySelector(".reset-container").style.display = "block";
+    }
+};
+
+choices.forEach((choice)=>{
+    choice.addEventListener("click", ()=>{
+        const userChoice = choice.getAttribute("id");    
+playGame(userChoice);
+    })
+})
+
+function resetGame() {
+    userScore = 0;
+    compScore = 0;
+    gameOver = false;
+    userScorePara.innerText = 0;
+    compScorePara.innerText = 0;
+    msg.innerText = "Play your move";
+    msg.style.backgroundColor = "#081b31";
+    document.querySelector(".reset-container").style.display = "none";
+}
+    </script>
+</body>
+</html>
