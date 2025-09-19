@@ -10,6 +10,6 @@ A fun, interactive Rock-Paper-Scissors game built with 💻 HTML, CSS, and JavaS
 - 🔁 Replay option after each round
 
 Clone the repo: 
-
+https://github.com/axnafeesaa/rockpaperscissor.git
 
 cd rockpaperscissor 
